@@ -1,0 +1,11 @@
+flask
+joblib
+scikit-learn
+tldextract
+python-whois
+requests
+xgboost
+beautifulsoup4
+dnspython
+playwright
+chromium

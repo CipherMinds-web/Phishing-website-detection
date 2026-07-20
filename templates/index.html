@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Website Detection</title>
+    <meta name="description" content="Detect phishing websites using a two-phase ML ensemble combining URL features and page content analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <!-- Header -->
+        <div class="card-header">
+            <div class="header-icon">🛡️</div>
+            <h1>Phishing Website Detection</h1>
+            <p class="subtitle">Two-phase ML ensemble &mdash; URL features + page content analysis</p>
+        </div>
+
+        <!-- Input Form -->
+        <form action="/predict" method="post" id="analyzeForm">
+            <label for="urlInput" class="input-label">Enter URL to analyze</label>
+            <div class="input-row">
+                <input type="text" id="urlInput" name="url" placeholder="https://example.com" required>
+                <button type="submit" id="analyzeBtn">
+                    <span class="btn-text">Analyze</span>
+                    <span class="btn-spinner" style="display:none;">⟳</span>
+                </button>
+            </div>
+        </form>
+
+        {% if prediction_text %}
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="divider"></div>
+
+            <!-- Result Badge -->
+            <div class="result-badge {{ 'badge-phishing' if is_phishing else 'badge-legitimate' }}">
+                <span class="badge-icon">{{ '⚠' if is_phishing else '✔' }}</span>
+                <span class="badge-text">{{ prediction_text }}</span>
+            </div>
+
+            <!-- Confidence Bar -->
+            <div class="confidence-section">
+                <div class="confidence-header">
+                    <span class="confidence-label">Confidence</span>
+                    <span class="confidence-value">{{ confidence }}</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill {{ 'fill-phishing' if is_phishing else 'fill-legitimate' }}"
+                         style="width: {{ final_confidence_val }}%;"></div>
+                </div>
+            </div>
+
+            <!-- Analyzed URL -->
+            <div class="analyzed-url-section">
+                <span class="section-label">Analyzed URL</span>
+                <div class="url-display">{{ analyzed_url }}</div>
+            </div>
+
+            <!-- Security Checks -->
+            <div class="security-section">
+                <span class="section-label">Security Checks</span>
+                <div class="checks-grid">
+                    {% for check in security_checks %}
+                    <div class="check-item {{ 'check-pass' if check.passed else 'check-fail' }}">
+                        <span class="check-icon">{{ '✅' if check.passed else '❌' }}</span>
+                        <span class="check-name">{{ check.name }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Analysis Stats -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-value">{{ analysis_stats.features_count }}</span>
+                    <span class="stat-label">URL features extracted</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">{{ "{:,}".format(analysis_stats.content_length) }}</span>
+                    <span class="stat-label">characters scanned</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        document.getElementById('analyzeForm').addEventListener('submit', function() {
+            var btn = document.getElementById('analyzeBtn');
+            btn.querySelector('.btn-text').style.display = 'none';
+            btn.querySelector('.btn-spinner').style.display = 'inline-block';
+            btn.disabled = true;
+            btn.classList.add('btn-loading');
+        });
+    </script>
+</body>
+</html>
