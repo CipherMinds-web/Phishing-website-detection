@@ -15,7 +15,6 @@ This project is a machine learning-based phishing website detection system that 
 - Flask
 - Scikit-learn
 - XGBoost
-- BeautifulSoup
 - Requests
 - HTML/CSS
 
@@ -40,7 +39,7 @@ Phishing-Website-Detection/
 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/phishing-website-detection.git
+git clone https://github.com/<your-username>/Phishing-website-detection.git
 ```
 
 2. Install dependencies

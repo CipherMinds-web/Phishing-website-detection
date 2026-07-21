@@ -4,7 +4,6 @@ import socket
 import ssl
 import dns.resolver
 from urllib.parse import urlparse
-from bs4 import BeautifulSoup
 import re
 from dateutil import parser as dateparser
 import math
@@ -15,9 +14,6 @@ from datetime import datetime
 # SETTINGS
 rdap_timeout = 6
 http_timeout = 10
-selenium_enabled = True
-selenium_headless = True
-selenium_page_timeout = 20
 
 # Quick Risk Check
 def quick_risk_check(url):
